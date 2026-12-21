@@ -1,53 +1,72 @@
-<img src="brand/icon-1024.png" width="92" align="right" alt="Ripcord’s parachute icon">
+# Ripcord adds a wake word to ChatGPT Skydive on Mac
 
-# Ripcord for Mac
+<img src="brand/icon-1024.png" width="88" align="right" alt="Ripcord’s parachute icon">
 
-Ripcord is a Mac menu bar app that adds a wake word and an idle timer to ChatGPT Skydive. You can say **“Hey Computer”** to start a voice session hands-free and **“Goodbye Computer”** to end it. If you forget to say goodbye, Ripcord can hang up for you.
+Ripcord is a free macOS menu bar app for hands-free voice control. Set your wake word to **“Hey Computer”** and say it to start Skydive without a keyboard shortcut. Say **“Goodbye Computer”** to end the voice session. If you forget, Ripcord’s idle timer can hang up for you.
 
 **[Download Ripcord.dmg](https://github.com/falling-duke/ripcord/releases/latest/download/Ripcord.dmg)** · [Release notes](https://github.com/falling-duke/ripcord/releases/latest) · [Website](https://ripcordlabs.app/) · [Privacy](https://ripcordlabs.app/privacy) · [Terms](https://ripcordlabs.app/terms)
 
-You’ll need macOS 26 or later, English on-device speech recognition and [access to Skydive in ChatGPT for Mac](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows). Ripcord is free for personal and work use. Your Skydive plan and usage limits still apply.
+Ripcord is free for personal and work use. You’ll need macOS 26 or later, on-device speech recognition in English and [access to Skydive in ChatGPT for Mac](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows). Your plan’s usage limits still apply.
 
 ## How do I start Skydive with “Hey Computer”?
 
-1. Open ChatGPT on your Mac. Select **Skydive** in the sidebar and finish setup.
-2. Open the signed, notarized disk image. Drag Ripcord into Applications and open it there.
-3. Allow Microphone and Speech Recognition. In **System Settings → Privacy & Security → Accessibility**, enable Ripcord so it can use Skydive’s Session menu.
-4. Click the parachute in the menu bar. Under **Wake word**, choose **Hey Computer**.
-5. Say “Hey Computer” and wait for Skydive to start listening. Try asking, “How do I make the text on my screen bigger?”
+1. In the ChatGPT sidebar, select **Skydive**. Finish setup and allow microphone access for voice commands.
+2. Open the signed, Apple-notarized `Ripcord.dmg`. Drag Ripcord into Applications and open it there.
+3. Give Ripcord access to Microphone and Speech Recognition. In **System Settings → Privacy & Security → Accessibility**, turn on Ripcord.
+4. Click the parachute in the menu bar. Under **Wake word**, change **Hey Skydive** to **Hey Computer**.
 
-You can pick from [eight wake phrases](Sources/Ripcord/Model.swift). If you keep the default, say “Hey Skydive” to start and “Goodbye Skydive” to finish.
+Try it in Finder. Select a few images, say “Hey Computer” and wait for Skydive to start listening. Then ask, “Can you combine these into one PDF and open it?”
 
-## Does Skydive use my allowance while I’m quiet?
+## Which wake words can I use?
 
-Yes. If Skydive combines six posters into a PDF and keeps listening after the file opens, [that extra time counts toward your usage](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows).
+Pick one of [eight wake phrases](Sources/Ripcord/Model.swift) in the menu bar. Ripcord listens for the selected hotword.
 
-Ripcord’s **Save tokens** setting is on by default. It ends a session after about 30 seconds without recognized speech or a new Skydive command. The timer only applies to sessions Ripcord starts. Say your wake word again when you have another question.
+| Say this to start | Say this to stop |
+| --- | --- |
+| Hey Skydive (default), OK Skydive, Yo Skydive or Wake up Skydive | Goodbye Skydive |
+| Hey Computer | Goodbye Computer |
+| Hey Jarvis | Goodbye Jarvis |
+| Hey Sky | Goodbye Sky |
+| Hey Diver | Goodbye Diver |
 
-Background voices can reset the timer. A long pause can also cut a task short. Turn off **Save tokens** for longer tasks, and check Skydive before walking away. When the timer runs out, Ripcord briefly mutes your Mac to silence the closing chime. This can interrupt music or a call.
+## How do I stop Skydive from using credits while idle?
 
-## What happens to my audio?
+Say your goodbye phrase when you’re done. In the Finder example, the PDF can be open while Skydive still says “Listening.” [That time counts toward your usage](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows), even in a quiet room.
 
-[Ripcord detects the wake word on your Mac](Sources/Ripcord/Ear.swift) using Apple’s speech recognizer. It doesn’t store recordings or transcripts. The orange microphone indicator stays on while Ripcord listens. Click the parachute and turn off listening to stop Ripcord from using the microphone.
+**Save tokens** is on by default. It automatically ends a voice session about 30 seconds after the last recognized speech or Skydive command, whichever came later. The idle timer only applies to sessions Ripcord starts.
 
-Ripcord uses [macOS Accessibility](Sources/Ripcord/Accessibility.swift) to start and stop voice sessions. Its [idle timer](Sources/Ripcord/Model.swift) checks event types and timestamps in Skydive’s local task history without reading prompt text. Changes to Skydive’s menus or database can affect these features. Once a session starts, Skydive handles your requests under your agreement with OpenAI.
+If you’ve used up your allowance and are paying with credits, [OpenAI’s Default rate](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business) is 50 credits per minute. Ten minutes of idle listening costs **500 credits**. At 30 seconds, it’s **25 credits**. Both figures exclude the task itself.
+
+Background voices can reset the timer, so check Skydive before walking away. When the timer expires, Ripcord briefly mutes your Mac to silence the closing chime. This can interrupt music or a call. For tasks with long pauses, turn off **Save tokens** so the timer won’t cut them short.
+
+## Troubleshooting
+
+- **“Hey Computer” doesn’t work.** Click the parachute and check the selected phrase. If Ripcord says “Paused,” turn on the switch at the top.
+- **Skydive is still listening.** Click **Close Skydive** in Ripcord. Sessions you start with Skydive’s own shortcut don’t use Ripcord’s timer.
+- **The orange microphone dot is still on.** Ripcord listens for your next wake word after Skydive stops. Turn off the top switch to release the microphone.
+
+## Does Ripcord record my voice?
+
+[Apple’s speech recognizer detects the wake word on your Mac](Sources/Ripcord/Ear.swift). Ripcord doesn’t save recordings or transcripts. Once a session starts, Skydive handles your requests under your agreement with OpenAI.
+
+Ripcord uses [macOS Accessibility](Sources/Ripcord/Accessibility.swift) to start and stop voice sessions through Skydive’s Session menu. Its [idle timer](Sources/Ripcord/Model.swift) checks event types and timestamps in Skydive’s local task history without reading prompt text. Changes to Skydive’s menus or database can affect these features.
 
 ## Which version am I getting?
 
-The **0.1.0 installer** uses manual updates. To update, quit Ripcord and replace it in Applications with the [latest release](https://github.com/falling-duke/ripcord/releases/latest).
+The **0.1.0 installer** uses manual updates. Quit Ripcord and replace it in Applications with the [latest release](https://github.com/falling-duke/ripcord/releases/latest).
 
-The **0.1.1 development build** on `main` adds [Check for Updates](Sources/Ripcord/UpdateChecker.swift). It asks GitHub for the latest release. Daily checks are off by default. You choose when to download and install an update.
+The **0.1.1 development build** on `main` adds [Check for Updates](Sources/Ripcord/UpdateChecker.swift). Daily checks with GitHub are off by default. You choose when to download and install an update.
 
 ## Build from source
 
-On a Mac with Xcode 26 or later, run these commands from the repository root.
+With Xcode 26 or later, run these commands from the repository root.
 
 ```sh
 swift test
 SIGN_ID=- ./build.sh
 ```
 
-The script builds a universal app for Apple silicon and Intel at `dist/Ripcord.app`. The local build uses an ad hoc signature. For the Apple-notarized build, use the download above.
+The script creates `dist/Ripcord.app` for Apple silicon and Intel with an ad hoc signature. Use the download above for the Apple-notarized build.
 
 ## Use and sharing
 
