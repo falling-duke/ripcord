@@ -1,0 +1,36 @@
+# Swift and Xcode
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.dSYM/
+
+# Local builds and packaging
+dist/
+*.dmg
+*.app/
+*.zip
+*.pkg
+*.log
+.DS_Store
+__pycache__/
+
+# Local signing and environment
+*.p8
+*.p12
+*.cer
+*.pem
+*.key
+*.keychain*
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+
+# Keep deployment and promotional work separate
+/website/
+/promo/
+node_modules/
+.firebase/
+.firebaserc
