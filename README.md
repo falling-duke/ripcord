@@ -2,7 +2,7 @@
 
 <img src="brand/icon-1024.png" width="88" align="right" alt="Ripcord’s parachute icon">
 
-Ripcord is a free macOS menu bar app for hands-free voice control. Set your wake word to **“Hey Computer”** and say it to start Skydive without a keyboard shortcut. Say **“Goodbye Computer”** to end the voice session. If you forget, Ripcord’s idle timer can hang up for you.
+Ripcord is a free macOS menu bar app for hands-free voice control. [Set your wake word to “Hey Computer”](https://ripcordlabs.app/skydive-wake-word) and say it to start Skydive without a keyboard shortcut. Say **“Goodbye Computer”** to end the voice session. If you forget, Ripcord’s idle timer can hang up for you.
 
 **[Download Ripcord.dmg](https://github.com/falling-duke/ripcord/releases/latest/download/Ripcord.dmg)** · [Release notes](https://github.com/falling-duke/ripcord/releases/latest) · [Website](https://ripcordlabs.app/) · [Privacy](https://ripcordlabs.app/privacy) · [Terms](https://ripcordlabs.app/terms)
 
@@ -36,6 +36,8 @@ Say your goodbye phrase when you’re done. In the Finder example, the PDF can b
 **Save tokens** is on by default. It automatically ends a voice session about 30 seconds after the last recognized speech or Skydive command, whichever came later. The idle timer only applies to sessions Ripcord starts.
 
 If you’ve used up your allowance and are paying with credits, [OpenAI’s Default rate](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business) is 50 credits per minute. Ten minutes of idle listening costs **500 credits**. At 30 seconds, it’s **25 credits**. Both figures exclude the task itself.
+
+Use the [Skydive credit calculator](https://ripcordlabs.app/skydive-credits) to try a different speed or see what a longer break would cost.
 
 Background voices can reset the timer, so check Skydive before walking away. When the timer expires, Ripcord briefly mutes your Mac to silence the closing chime. This can interrupt music or a call. For tasks with long pauses, turn off **Save tokens** so the timer won’t cut them short.
 
