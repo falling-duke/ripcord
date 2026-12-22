@@ -54,25 +54,8 @@ struct Panel: View {
             Row(symbol: "waveform") {
                 Text("Wake word").fontWeight(.medium)
                 Spacer()
-                Menu {
-                    Picker("Wake word", selection: $model.wakeWord) {
-                        ForEach(wakeWords, id: \.self) { Text($0) }
-                    }
-                    .pickerStyle(.inline)
-                    .labelsHidden()
-                } label: {
-                    HStack(spacing: 4) {
-                        Text(model.wakeWord)
-                        Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.semibold))
-                    }
-                    .foregroundStyle(.secondary)
-                    .contentShape(.rect)
-                }
-                .menuStyle(.button)
-                .buttonStyle(.plain)
-                .menuIndicator(.hidden)
-                .fixedSize()
-                .accessibilityLabel("Wake word")
+                WakeWordPicker(selection: $model.wakeWord, phrases: wakeWords)
+                    .fixedSize()
             }
             Row(symbol: "leaf") {
                 Toggle(isOn: $model.saveTokens) {
