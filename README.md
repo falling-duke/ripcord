@@ -12,8 +12,8 @@ Ripcord is free for personal and work use. You’ll need macOS 26 or later and [
 
 1. In the ChatGPT sidebar, select **Skydive**. Finish setup and allow microphone access for voice commands.
 2. Unzip `Ripcord.zip`. Drag Ripcord into Applications and open it there. The app is signed and notarized by Apple.
-3. On your first launch, choose **Use the menu bar instead**. Click the parachute in the menu bar and choose **Wake with → Voice phrase**.
-4. Select **Hey Computer** and turn on the switch at the top of the menu. Allow Microphone and Speech Recognition. In **System Settings → Privacy & Security → Accessibility**, turn on Ripcord.
+3. On your first launch, choose **Voice** and allow what Ripcord asks for. The [setup guide](https://ripcordlabs.app/support) covers the permission to control Skydive. Say “Hey Skydive” to test it, then click **Turn On**.
+4. Click the parachute in the menu bar. Under **Wake phrase**, change **Hey Skydive** to **Hey Computer**.
 
 Try it in Finder. Select a few images, say “Hey Computer” and wait for Skydive to start listening. Then ask, “Can you combine these into one PDF and open it?”
 
@@ -36,7 +36,7 @@ Yes. Click the parachute and open **Wake with**.
 
 - **Double-tap Control** starts Skydive when you tap the same Control key twice. Repeat to stop. The microphone stays off between sessions.
 - **One finger snap** and **Two finger snaps** keep the microphone on while Ripcord waits.
-- **iPhone Bluetooth** works with the Ripcord Remote for Mac app, which isn’t on the App Store yet. Once it’s out, you can start or stop Skydive from your phone and send it a spoken or typed request.
+- **iPhone Bluetooth** works with the free [Ripcord Remote for Mac](https://apps.apple.com/app/id6851375729) app. You can start or stop Skydive from your phone and send it a spoken or typed request.
 
 ## How do I stop Skydive from using credits while idle?
 
@@ -52,19 +52,19 @@ Background voices can reset the timer, so check Skydive before walking away. Whe
 
 ## Troubleshooting
 
-- **“Hey Computer” doesn’t work.** Click the parachute. Check that **Wake with** says **Voice phrase** and that the right phrase is selected. If Ripcord says “Paused,” turn on the switch at the top.
+- **“Hey Computer” doesn’t work.** Click the parachute. If Ripcord says “Paused,” click **Turn On Ripcord**. Check that the right wake phrase is selected and that **Microphone** shows the one you’re talking into. Versions before 0.4.3 can miss speech from very quiet microphones, so update if you have an older copy.
 - **Skydive is still listening.** Click **Close Skydive** in Ripcord. Sessions you start with Skydive’s own shortcut don’t use Ripcord’s timer.
 - **The orange microphone dot is still on.** Ripcord listens for your next wake word after Skydive stops. Turn off the top switch to release the microphone, or switch to **Double-tap Control**.
 
 ## Does Ripcord record my voice?
 
-[Apple’s speech recognizer detects the wake word on your Mac](Sources/Ripcord/Ear.swift). Ripcord doesn’t save recordings or transcripts. Once a session starts, Skydive handles your requests under your agreement with OpenAI.
+Apple’s speech models detect the wake word on your Mac. macOS may download one from Apple the first time. Ripcord doesn’t save recordings or transcripts. Once a session starts, Skydive handles your requests under your agreement with OpenAI.
 
 Ripcord uses [macOS Accessibility](Sources/Ripcord/Accessibility.swift) to start and stop voice sessions through Skydive’s Session menu. Its [idle timer](Sources/Ripcord/Model.swift) checks event types and timestamps in Skydive’s local task history without reading prompt text. Changes to Skydive’s menus or database can affect these features.
 
 ## Which version am I getting?
 
-The download is **0.4.2**. To update an older copy, quit Ripcord and replace it in Applications with the [latest release](https://github.com/falling-duke/ripcord/releases/latest). From then on, **Check for Updates** in the menu tells you when there’s a new version. Daily checks with GitHub are off by default. You choose when to download and install an update.
+The download is **0.4.3**. To update an older copy, quit Ripcord and replace it in Applications with the [latest release](https://github.com/falling-duke/ripcord/releases/latest). From then on, **Check for Updates** in the menu tells you when there’s a new version. Daily checks with GitHub are off by default. You choose when to download and install an update.
 
 The source code in this repository is an earlier version, **0.1.1**. It has the wake words, idle timer and update check. It doesn’t include the other triggers or the iPhone connection.
 
@@ -77,7 +77,7 @@ swift test
 SIGN_ID=- ./build.sh
 ```
 
-The script creates `dist/Ripcord.app` for Apple silicon and Intel with an ad hoc signature. Use the download above for the notarized 0.4.2 app.
+The script creates `dist/Ripcord.app` for Apple silicon and Intel with an ad hoc signature. Use the download above for the notarized 0.4.3 app.
 
 ## Use and sharing
 
